@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลื่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2230;--surface:#21262d;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --accent:#3fb9e0;--accent2:#7dd8f5;
+  --blue:#58a6ff;--green:#3fb950;--red:#f85149;
+  --purple:#bc8cff;--teal:#39d353;--orange:#ff9500;--amber:#e8a838;
+  --mono:'JetBrains Mono',monospace;
+  --thai:'Sarabun',sans-serif;
+  --serif:'Noto Serif Thai',serif;
+  --r:10px;--r-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;gap:1rem}
+.nav-logo{font-size:13px;font-weight:500;color:var(--accent);letter-spacing:0.04em;white-space:nowrap;font-family:var(--mono)}
+.nav-links{display:flex;gap:0.1rem;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:12px;color:var(--text2);text-decoration:none;padding:5px 10px;border-radius:6px;white-space:nowrap;transition:all .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+
+.page{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--border);margin-bottom:3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:480px;height:480px;background:radial-gradient(circle,rgba(63,185,224,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(63,185,224,0.1);border:1px solid rgba(63,185,224,0.22);color:var(--accent);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:1.2rem;font-family:var(--mono);letter-spacing:0.04em}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,46px);font-weight:600;color:var(--text);line-height:1.2;margin-bottom:0.5rem}
+.hero-en{font-family:var(--mono);font-size:clamp(13px,2.5vw,18px);color:var(--text3);margin-bottom:1.2rem;letter-spacing:0.04em}
+.hero-desc{font-size:15px;color:var(--text2);max-width:600px;line-height:1.8}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+.chip{font-size:12px;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:4px 12px;border-radius:20px}
+
+section{margin-bottom:3.5rem}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);background:rgba(63,185,224,0.08);border:1px solid rgba(63,185,224,0.2);padding:2px 8px;border-radius:4px}
+.sec-title{font-size:20px;font-weight:500;color:var(--text)}
+
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem}
+.card-accent-blue{border-top:2px solid var(--blue)}
+.card-accent-green{border-top:2px solid var(--green)}
+.card-accent-teal{border-top:2px solid var(--accent)}
+.card-accent-purple{border-top:2px solid var(--purple)}
+.card-accent-red{border-top:2px solid var(--red)}
+.card-accent-orange{border-top:2px solid var(--orange)}
+.card-accent-amber{border-top:2px solid var(--amber)}
+.card-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);font-family:var(--mono);margin-bottom:0.6rem}
+.card-body{font-size:14px;color:var(--text2);line-height:1.75}
+
+.eq-block{background:var(--bg3);border:1px solid var(--border2);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:0.7rem 1rem;margin:0.5rem 0;font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text);letter-spacing:0.02em}
+.eq-block.blue{border-left-color:var(--blue)}
+.eq-block.green{border-left-color:var(--green)}
+.eq-block.purple{border-left-color:var(--purple)}
+.eq-block.red{border-left-color:var(--red)}
+.eq-block.orange{border-left-color:var(--orange)}
+.eq-block.amber{border-left-color:var(--amber)}
+.eq-sub{font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:3px}
+.eq-note{font-size:13px;color:var(--text2);margin-top:4px;font-family:var(--thai)}
+
+.var-table{width:100%;border-collapse:collapse;font-size:14px}
+.var-table th{text-align:left;font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);font-family:var(--mono);padding:8px 12px;border-bottom:1px solid var(--border2);background:var(--bg3)}
+.var-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.var-table tr:last-child td{border-bottom:none}
+.var-table tr:hover td{background:var(--bg3)}
+.sym{font-family:var(--mono);font-weight:600;color:var(--accent2);font-size:15px}
+.unit{font-family:var(--mono);font-size:12px;color:var(--text3);background:var(--bg3);padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
+
+.graph-container{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.graph-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
+.graph-title{font-size:14px;font-weight:500;color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:12px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.leg-line{width:18px;height:2.5px;border-radius:2px}
+canvas{display:block;width:100%;border-radius:var(--r-sm)}
+.controls{display:flex;flex-direction:column;gap:8px;margin-top:0.75rem}
+.ctrl-row{display:flex;align-items:center;gap:12px;font-size:13px}
+.ctrl-row label{min-width:110px;color:var(--text2)}
+.ctrl-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--surface);outline:none;cursor:pointer}
+.ctrl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;transition:transform .1s}
+.ctrl-row input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.ctrl-row .val{min-width:44px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--accent2)}
+
+.table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:auto}
+.sum-table{width:100%;border-collapse:collapse;font-size:13px}
+.sum-table th{background:var(--bg3);color:var(--text3);font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:10px 14px;font-family:var(--mono);text-align:left;border-bottom:2px solid var(--border2)}
+.sum-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.sum-table tr:last-child td{border-bottom:none}
+.sum-table tr:hover td{background:var(--bg3)}
+.eq-inline{font-family:var(--mono);font-size:13px;color:var(--accent2)}
+
+.badge{display:inline-flex;align-items:center;font-size:12px;padding:2px 9px;border-radius:12px;font-weight:500}
+.badge-blue{background:rgba(88,166,255,0.1);color:var(--blue);border:1px solid rgba(88,166,255,0.2)}
+.badge-green{background:rgba(63,185,80,0.1);color:var(--green);border:1px solid rgba(63,185,80,0.2)}
+.badge-teal{background:rgba(63,185,224,0.1);color:var(--accent);border:1px solid rgba(63,185,224,0.2)}
+.badge-purple{background:rgba(188,140,255,0.1);color:var(--purple);border:1px solid rgba(188,140,255,0.2)}
+.badge-red{background:rgba(248,81,73,0.1);color:var(--red);border:1px solid rgba(248,81,73,0.2)}
+.badge-amber{background:rgba(232,168,56,0.1);color:var(--amber);border:1px solid rgba(232,168,56,0.2)}
+.badge-orange{background:rgba(255,149,0,0.1);color:var(--orange);border:1px solid rgba(255,149,0,0.2)}
+
+hr.div{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+
+.callout{background:rgba(63,185,224,0.05);border:1px solid rgba(63,185,224,0.18);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:0.75rem 1rem;font-size:14px;color:var(--text2);margin:0.75rem 0;line-height:1.7}
+.callout.amber{background:rgba(232,168,56,0.05);border-color:rgba(232,168,56,0.18);border-left-color:var(--amber)}
+.callout.green{background:rgba(63,185,80,0.05);border-color:rgba(63,185,80,0.18);border-left-color:var(--green)}
+.callout.red{background:rgba(248,81,73,0.05);border-color:rgba(248,81,73,0.18);border-left-color:var(--red)}
+.callout.purple{background:rgba(188,140,255,0.05);border-color:rgba(188,140,255,0.18);border-left-color:var(--purple)}
+
+.problem{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1rem}
+.problem-head{padding:1rem 1.25rem;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;user-select:none;transition:background .2s}
+.problem-head:hover{background:var(--bg3)}
+.problem-num{font-family:var(--mono);font-size:11px;color:var(--accent);background:rgba(63,185,224,0.08);border:1px solid rgba(63,185,224,0.2);padding:2px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.problem-q{font-size:14px;color:var(--text);line-height:1.65;flex:1}
+.toggle-icon{font-size:18px;color:var(--text3);flex-shrink:0;transition:transform .3s;line-height:1}
+.problem-body{border-top:1px solid var(--border);padding:1.25rem;display:none}
+.problem-body.open{display:block}
+.step{display:flex;gap:12px;margin:8px 0;font-size:14px}
+.step-num{min-width:24px;height:24px;border-radius:50%;background:var(--accent);color:#000;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);margin-top:2px}
+.step-text{color:var(--text2);line-height:1.7}
+.answer-box{background:rgba(63,185,80,0.06);border:1px solid rgba(63,185,80,0.25);border-radius:var(--r-sm);padding:0.75rem 1rem;margin-top:1rem}
+.answer-label{font-size:11px;font-weight:500;color:var(--green);font-family:var(--mono);letter-spacing:0.05em;margin-bottom:4px}
+.answer-val{color:var(--text);font-family:var(--mono);font-size:14px;font-weight:600}
+.given-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.7rem 1rem;margin-bottom:0.75rem;font-size:13px;color:var(--text2);font-family:var(--mono)}
+
+.anim-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.anim-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+
+.type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.type-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center}
+
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.prop-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.prop-head{padding:0.75rem 1rem;font-size:14px;font-weight:500;color:var(--text);border-bottom:1px solid var(--border)}
+.prop-body{padding:0.75rem 1rem;font-size:13px;color:var(--text2);line-height:1.7}
+
+.two-col{columns:2;gap:1rem;font-size:13px;color:var(--text2);line-height:1.8}
+@media(max-width:480px){.two-col{columns:1}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--border2)}
+
+footer{border-top:1px solid var(--border);padding:2rem 0;text-align:center;color:var(--text3);font-size:13px}
+@media(max-width:640px){
+  .page{padding:0 1rem 3rem}
+  .hero{padding:2.5rem 0 2rem}
+  .hero h1{font-size:24px}
+  .problem-q{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">คลื่น · ม.5 </div>
+    <div class="nav-links">
+      <a href="#types">ประเภท</a>
+      <a href="#parts">ส่วนประกอบ</a>
+      <a href="#equations">สมการ</a>
+      <a href="#graph">กราฟ</a>
+      <a href="#properties">สมบัติ</a>
+      <a href="#standing">คลื่นนิ่ง</a>
+      <a href="#summary">สรุป</a>
+      <a href="#problems">โจทย์</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero reveal">
+  <div class="hero-badge">ฟิสิกส์ ม.5 · เทอม 1 · บทที่ 2</div>
+  <h1>คลื่นและสมบัติ<br>ของคลื่น</h1>
+  <div class="hero-en">Waves & Wave Properties</div>
+  <p class="hero-desc">ศึกษาการถ่ายโอนพลังงานผ่านตัวกลางโดยไม่มีการเคลื่อนที่ของตัวกลาง รวมถึงสมบัติสำคัญของคลื่นทุกชนิด</p>
+  <div class="hero-chips">
+    <span class="chip">คลื่นกล vs คลื่นแม่เหล็กไฟฟ้า</span>
+    <span class="chip">แอมพลิจูด · ความยาวคลื่น · คาบ</span>
+    <span class="chip">การสะท้อน · การหักเห</span>
+    <span class="chip">การแทรกสอด · การเลี้ยวเบน</span>
+    <span class="chip">คลื่นนิ่ง</span>
+  </div>
+</div>
+
+<!-- SECTION 1: TYPES -->
+<section id="types" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">ประเภทของคลื่น</h2>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card card-accent-teal">
+      <div class="card-label">แบ่งตามการใช้ตัวกลาง</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.5rem">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.75rem">
+          <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px">คลื่นกล (Mechanical Wave)</div>
+          <div class="card-body" style="font-size:13px">ต้องอาศัยตัวกลางในการเคลื่อนที่ เช่น คลื่นน้ำ คลื่นเสียง คลื่นในเส้นเชือก</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.75rem">
+          <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px">คลื่นแม่เหล็กไฟฟ้า (EM Wave)</div>
+          <div class="card-body" style="font-size:13px">ไม่ต้องอาศัยตัวกลาง เช่น แสง คลื่นวิทยุ X-ray เดินทางในสุญญากาศได้ด้วยความเร็ว c = 3×10⁸ m/s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-accent-purple">
+      <div class="card-label">แบ่งตามทิศการสั่น</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:0.5rem">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.75rem">
+          <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px">คลื่นตามขวาง (Transverse)</div>
+          <div class="card-body" style="font-size:13px">ทิศการสั่น <strong style="color:var(--text)">ตั้งฉาก</strong>กับทิศการเคลื่อนที่ของคลื่น เช่น คลื่นแสง คลื่นในเส้นเชือก คลื่นน้ำ</div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.75rem">
+          <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px">คลื่นตามยาว (Longitudinal)</div>
+          <div class="card-body" style="font-size:13px">ทิศการสั่น <strong style="color:var(--text)">ขนาน</strong>กับทิศการเคลื่อนที่ของคลื่น เช่น คลื่นเสียง คลื่นอัดในสปริง</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated wave type demo -->
+  <div class="anim-grid">
+    <div class="anim-card">
+      <div class="card-label" style="margin-bottom:0.6rem">คลื่นตามขวาง (Transverse Wave)</div>
+      <canvas id="trans-canvas" height="100" style="background:var(--bg3)"></canvas>
+      <div class="card-body" style="font-size:13px;margin-top:0.6rem">อนุภาคสั่นขึ้น-ลง คลื่นเคลื่อนที่ไปทางขวา</div>
+    </div>
+    <div class="anim-card">
+      <div class="card-label" style="margin-bottom:0.6rem">คลื่นตามยาว (Longitudinal Wave)</div>
+      <canvas id="long-canvas" height="100" style="background:var(--bg3)"></canvas>
+      <div class="card-body" style="font-size:13px;margin-top:0.6rem">อนุภาคสั่นซ้าย-ขวา เกิดส่วนอัด (Compression) และส่วนขยาย (Rarefaction)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: WAVE PARTS -->
+<section id="parts" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">ส่วนประกอบของคลื่น</h2>
+  </div>
+
+  <!-- Labeled wave diagram -->
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-label">แผนภาพคลื่นและส่วนประกอบ</div>
+    <canvas id="label-canvas" height="180" style="background:var(--bg3);margin-top:0.7rem"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="card-label">ตัวแปรสำคัญของคลื่น</div>
+    <div class="table-wrap" style="margin-top:0.5rem">
+      <table class="var-table">
+        <thead>
+          <tr><th>สัญลักษณ์</th><th>ชื่อ</th><th>หน่วย</th><th>คำอธิบาย</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="sym">A</span></td><td>แอมพลิจูด</td><td><span class="unit">m</span></td><td>ระยะห่างสูงสุดจากตำแหน่งสมดุล (ยอดคลื่น หรือ ท้องคลื่น)</td></tr>
+          <tr><td><span class="sym">λ</span></td><td>ความยาวคลื่น</td><td><span class="unit">m</span></td><td>ระยะทางของคลื่นครบ 1 รูปแบบ (ยอด→ยอด หรือ ท้อง→ท้อง)</td></tr>
+          <tr><td><span class="sym">T</span></td><td>คาบ</td><td><span class="unit">s</span></td><td>เวลาที่คลื่นเคลื่อนที่ครบ 1 ความยาวคลื่น</td></tr>
+          <tr><td><span class="sym">f</span></td><td>ความถี่</td><td><span class="unit">Hz</span></td><td>จำนวนรูปแบบคลื่นที่ผ่านจุดใดจุดหนึ่งต่อวินาที</td></tr>
+          <tr><td><span class="sym">v</span></td><td>ความเร็วคลื่น</td><td><span class="unit">m/s</span></td><td>ความเร็วในการเคลื่อนที่ของหน้าคลื่น</td></tr>
+          <tr><td><span class="sym">y</span></td><td>การกระจัด</td><td><span class="unit">m</span></td><td>ระยะห่างของอนุภาคจากตำแหน่งสมดุล ณ เวลาใดๆ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: EQUATIONS -->
+<section id="equations" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">สมการคลื่น</h2>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card card-accent-teal">
+      <div class="card-label">สมการพื้นฐาน</div>
+      <div class="eq-block">v = fλ</div>
+      <div class="eq-sub">ความเร็วคลื่น = ความถี่ × ความยาวคลื่น</div>
+      <div class="eq-block" style="margin-top:0.5rem">v = λ/T</div>
+      <div class="eq-sub">ความเร็วคลื่น = ความยาวคลื่น / คาบ</div>
+      <div class="eq-block" style="margin-top:0.5rem">f = 1/T</div>
+      <div class="eq-sub">ความถี่ = ส่วนกลับของคาบ</div>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-label">สมการการกระจัดของคลื่น</div>
+      <div class="eq-block blue" style="font-size:13px">y = A sin(ωt − kx)</div>
+      <div class="eq-sub">คลื่นเคลื่อนที่ไปทาง +x</div>
+      <div class="eq-block blue" style="font-size:13px;margin-top:0.5rem">y = A sin(ωt + kx)</div>
+      <div class="eq-sub">คลื่นเคลื่อนที่ไปทาง −x</div>
+      <hr class="div">
+      <div style="font-size:13px;color:var(--text2);line-height:1.8">
+        <div><span class="eq-inline">ω = 2πf = 2π/T</span> (ความถี่เชิงมุม)</div>
+        <div><span class="eq-inline">k = 2π/λ</span> (เลขคลื่น, wave number)</div>
+        <div><span class="eq-inline">v = ω/k</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card card-accent-purple">
+      <div class="card-label">ความเร็วคลื่นในเส้นเชือก</div>
+      <div class="eq-block purple">v = √(F/μ)</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;margin-top:0.5rem">
+        <div>F = แรงตึงเชือก (N)</div>
+        <div>μ = มวลต่อหน่วยความยาว (kg/m)</div>
+      </div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="card-label">ความเร็วเสียงในอากาศ</div>
+      <div class="eq-block amber" style="font-size:13px">v = 331 + 0.6T °C</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;margin-top:0.5rem">
+        <div>T °C = อุณหภูมิองศาเซลเซียส</div>
+        <div>ที่ 0°C → v = 331 m/s</div>
+        <div>ที่ 25°C → v ≈ 346 m/s</div>
+      </div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="card-label">การหักเหของคลื่น</div>
+      <div class="eq-block green" style="font-size:13px">sin θ₁ / sin θ₂ = v₁/v₂ = λ₁/λ₂</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;margin-top:0.5rem">
+        <div>f ไม่เปลี่ยน เมื่อผ่านตัวกลาง</div>
+        <div>v และ λ เปลี่ยนตามตัวกลาง</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: INTERACTIVE GRAPH -->
+<section id="graph" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">กราฟคลื่นแบบอินเทอร์แอคทีฟ</h2>
+  </div>
+
+  <div class="graph-container">
+    <div class="graph-header">
+      <div class="graph-title">กราฟการกระจัด (y) เทียบตำแหน่ง (x) และเวลา (t)</div>
+      <div class="legend">
+        <div class="legend-item"><div class="leg-line" style="background:#3fb9e0"></div>y vs x (ณ เวลา t)</div>
+        <div class="legend-item"><div class="leg-line" style="background:#bc8cff"></div>y vs t (ณ ตำแหน่ง x=0)</div>
+      </div>
+    </div>
+    <canvas id="wave-graph" height="180" style="background:var(--bg3)"></canvas>
+    <div class="controls">
+      <div class="ctrl-row">
+        <label>แอมพลิจูด A</label>
+        <input type="range" id="wA" min="15" max="70" value="50">
+        <span class="val" id="wA-out">50</span>
+      </div>
+      <div class="ctrl-row">
+        <label>ความถี่ f</label>
+        <input type="range" id="wF" min="1" max="12" value="4">
+        <span class="val" id="wF-out">4 Hz</span>
+      </div>
+      <div class="ctrl-row">
+        <label>ความเร็วคลื่น v</label>
+        <input type="range" id="wV" min="20" max="120" value="60">
+        <span class="val" id="wV-out">60</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.75rem;font-size:13px;color:var(--text3)">
+      <div>λ = <span id="info-lam" style="color:var(--accent2);font-family:var(--mono);font-weight:600">—</span> หน่วย</div>
+      <div>T = <span id="info-T" style="color:var(--accent2);font-family:var(--mono);font-weight:600">—</span> s</div>
+      <div>ω = <span id="info-w" style="color:var(--accent2);font-family:var(--mono);font-weight:600">—</span> rad/s</div>
+      <div>k = <span id="info-k" style="color:var(--accent2);font-family:var(--mono);font-weight:600">—</span> rad/m</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: WAVE PROPERTIES -->
+<section id="properties" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">สมบัติของคลื่น</h2>
+  </div>
+
+  <div class="prop-grid" style="margin-bottom:1rem">
+    <!-- Reflection -->
+    <div class="prop-card">
+      <div class="prop-head" style="border-left:3px solid var(--blue)">1. การสะท้อน (Reflection)</div>
+      <div class="prop-body">
+        <canvas id="reflect-canvas" height="90" style="background:var(--bg);border-radius:4px;display:block;width:100%;margin-bottom:0.6rem"></canvas>
+        <div>• มุมตกกระทบ = มุมสะท้อน</div>
+        <div>• <strong style="color:var(--text)">ปลายตรึง:</strong> เฟสกลับ 180°</div>
+        <div>• <strong style="color:var(--text)">ปลายอิสระ:</strong> เฟสไม่เปลี่ยน</div>
+        <div class="callout" style="margin-top:0.5rem;padding:0.5rem 0.75rem;font-size:12px">v, f, λ <strong style="color:var(--text)">ไม่เปลี่ยน</strong> หลังสะท้อน</div>
+      </div>
+    </div>
+
+    <!-- Refraction -->
+    <div class="prop-card">
+      <div class="prop-head" style="border-left:3px solid var(--green)">2. การหักเห (Refraction)</div>
+      <div class="prop-body">
+        <canvas id="refract-canvas" height="90" style="background:var(--bg);border-radius:4px;display:block;width:100%;margin-bottom:0.6rem"></canvas>
+        <div>• เกิดเมื่อคลื่นผ่านตัวกลางต่างกัน</div>
+        <div>• <strong style="color:var(--text)">f ไม่เปลี่ยน</strong> แต่ v และ λ เปลี่ยน</div>
+        <div>• sin θ₁/sin θ₂ = v₁/v₂</div>
+        <div class="callout green" style="margin-top:0.5rem;padding:0.5rem 0.75rem;font-size:12px">v มาก → λ มาก → มุมหักเหมาก</div>
+      </div>
+    </div>
+
+    <!-- Interference -->
+    <div class="prop-card">
+      <div class="prop-head" style="border-left:3px solid var(--purple)">3. การแทรกสอด (Interference)</div>
+      <div class="prop-body">
+        <canvas id="interfere-canvas" height="90" style="background:var(--bg);border-radius:4px;display:block;width:100%;margin-bottom:0.6rem"></canvas>
+        <div>• <strong style="color:var(--green)">เสริมกัน (Constructive):</strong><br>ผลต่างเส้นทาง = nλ &nbsp;(n = 0,1,2,...)</div>
+        <div style="margin-top:0.4rem">• <strong style="color:var(--red)">หักล้างกัน (Destructive):</strong><br>ผลต่างเส้นทาง = (n + ½)λ</div>
+      </div>
+    </div>
+
+    <!-- Diffraction -->
+    <div class="prop-card">
+      <div class="prop-head" style="border-left:3px solid var(--amber)">4. การเลี้ยวเบน (Diffraction)</div>
+      <div class="prop-body">
+        <canvas id="diffract-canvas" height="90" style="background:var(--bg);border-radius:4px;display:block;width:100%;margin-bottom:0.6rem"></canvas>
+        <div>• คลื่นเลี้ยวผ่านขอบหรือช่องแคบ</div>
+        <div>• เห็นชัดเมื่อ <strong style="color:var(--text)">λ ≈ ขนาดช่อง</strong></div>
+        <div>• ยิ่ง λ มากยิ่งเลี้ยวเบนชัด</div>
+        <div class="callout amber" style="margin-top:0.5rem;padding:0.5rem 0.75rem;font-size:12px">v, f, λ <strong style="color:var(--text)">ไม่เปลี่ยน</strong> หลังเลี้ยวเบน</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interference conditions detail -->
+  <div class="card">
+    <div class="card-label">เงื่อนไขการแทรกสอด — แหล่งกำเนิดเฟสตรงกัน</div>
+    <div class="grid g2" style="margin-top:0.75rem">
+      <div>
+        <div style="font-size:14px;font-weight:500;color:var(--green);margin-bottom:0.5rem">การเสริมกัน (สว่างสุด / แอมพลิจูดสูงสุด)</div>
+        <div class="eq-block green" style="font-size:14px">Δd = nλ &nbsp;&nbsp;(n = 0, 1, 2, ...)</div>
+        <div class="eq-note">ผลต่างระยะทาง = จำนวนเต็มเท่าของความยาวคลื่น</div>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:500;color:var(--red);margin-bottom:0.5rem">การหักล้างกัน (มืดสุด / แอมพลิจูด = 0)</div>
+        <div class="eq-block red" style="font-size:14px">Δd = (n + ½)λ &nbsp;&nbsp;(n = 0, 1, 2, ...)</div>
+        <div class="eq-note">ผลต่างระยะทาง = ครึ่งจำนวนเต็มเท่าของความยาวคลื่น</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:0.75rem">
+      หากแหล่งกำเนิด <strong style="color:var(--text)">เฟสตรงข้าม</strong> กัน เงื่อนไขการเสริม/หักล้างจะสลับกัน
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: STANDING WAVES -->
+<section id="standing" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">คลื่นนิ่ง (Standing Waves)</h2>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-label">แอนิเมชันคลื่นนิ่ง</div>
+    <canvas id="standing-canvas" height="140" style="background:var(--bg3);margin-top:0.7rem"></canvas>
+    <div class="controls">
+      <div class="ctrl-row">
+        <label>ฮาร์มอนิก n</label>
+        <input type="range" id="harmonic" min="1" max="6" value="2" step="1">
+        <span class="val" id="harmonic-out">n = 2</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.6rem;font-size:13px;color:var(--text3)">
+      <div>โหนด (Node): <span id="node-count" style="color:var(--red);font-family:var(--mono);font-weight:600">3</span> จุด</div>
+      <div>แอนติโหนด (Antinode): <span id="anti-count" style="color:var(--green);font-family:var(--mono);font-weight:600">2</span> จุด</div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card card-accent-blue">
+      <div class="card-label">ปลายทั้งสองตรึง (เส้นเชือก)</div>
+      <div class="eq-block blue">λₙ = 2L/n</div>
+      <div class="eq-block blue">fₙ = n × v/(2L)</div>
+      <div class="eq-block blue" style="font-size:13px">fₙ = n × f₁</div>
+      <hr class="div">
+      <div class="card-body" style="font-size:13px;line-height:1.8">
+        <div>n = 1 : ฮาร์มอนิกที่ 1 (ความถี่มูลฐาน)</div>
+        <div>n = 2 : ฮาร์มอนิกที่ 2 (โอเวอร์โทนที่ 1)</div>
+        <div>n = 3 : ฮาร์มอนิกที่ 3 (โอเวอร์โทนที่ 2)</div>
+        <div style="margin-top:0.4rem"><span class="badge badge-blue">จำนวนโหนด = n+1</span> <span class="badge badge-green" style="margin-left:4px">แอนติโหนด = n</span></div>
+      </div>
+    </div>
+
+    <div class="card card-accent-purple">
+      <div class="card-label">ปลายข้างหนึ่งตรึง ปลายหนึ่งอิสระ (ท่อออร์แกน)</div>
+      <div class="eq-block purple">λₙ = 4L/n &nbsp;(n = 1,3,5,...)</div>
+      <div class="eq-block purple">fₙ = n × v/(4L)</div>
+      <div class="eq-block purple" style="font-size:13px">fₙ = n × f₁ &nbsp;(n คี่เท่านั้น)</div>
+      <hr class="div">
+      <div class="card-body" style="font-size:13px;line-height:1.8">
+        <div>มีเฉพาะฮาร์มอนิกคี่ (1, 3, 5, ...)</div>
+        <div>ความถี่มูลฐาน f₁ = v/(4L)</div>
+        <div style="margin-top:0.4rem"><span class="badge badge-purple">โหนดที่ปลายตรึง</span> <span class="badge badge-amber" style="margin-left:4px">แอนติโหนดที่ปลายอิสระ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout purple" style="margin-top:1rem">
+    <strong style="color:var(--text)">คลื่นนิ่งเกิดจาก:</strong> คลื่นที่เดินทางสองทิศทางตรงข้ามกันมีความถี่เท่ากัน แอมพลิจูดเท่ากัน แทรกสอดกันจนเกิดโหนดและแอนติโหนดที่อยู่กับที่
+  </div>
+</section>
+
+<!-- SECTION 7: SUMMARY TABLE -->
+<section id="summary" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">07</span>
+    <h2 class="sec-title">ตารางสรุปสูตรทั้งหมด</h2>
+  </div>
+
+  <div class="table-wrap" style="margin-bottom:1rem">
+    <table class="sum-table">
+      <thead>
+        <tr><th>ปริมาณ / กฎ</th><th>สมการ</th><th>หน่วย</th><th>หมายเหตุ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ความเร็วคลื่น</td><td><span class="eq-inline">v = fλ = λ/T</span></td><td><span class="unit">m/s</span></td><td style="font-size:12px;color:var(--text3)">กฎพื้นฐาน</td></tr>
+        <tr><td>ความถี่</td><td><span class="eq-inline">f = 1/T</span></td><td><span class="unit">Hz</span></td><td style="font-size:12px;color:var(--text3)">ไม่เปลี่ยนเมื่อผ่านตัวกลาง</td></tr>
+        <tr><td>เลขคลื่น</td><td><span class="eq-inline">k = 2π/λ</span></td><td><span class="unit">rad/m</span></td><td style="font-size:12px;color:var(--text3)">k = ω/v</td></tr>
+        <tr><td>สมการคลื่น (+x)</td><td><span class="eq-inline">y = A sin(ωt − kx)</span></td><td><span class="unit">m</span></td><td style="font-size:12px;color:var(--text3)">ทิศ +x</td></tr>
+        <tr><td>สมการคลื่น (−x)</td><td><span class="eq-inline">y = A sin(ωt + kx)</span></td><td><span class="unit">m</span></td><td style="font-size:12px;color:var(--text3)">ทิศ −x</td></tr>
+        <tr><td>v ในเส้นเชือก</td><td><span class="eq-inline">v = √(F/μ)</span></td><td><span class="unit">m/s</span></td><td style="font-size:12px;color:var(--text3)">F=แรงดึง, μ=มวล/ความยาว</td></tr>
+        <tr><td>v เสียงในอากาศ</td><td><span class="eq-inline">v = 331 + 0.6T°C</span></td><td><span class="unit">m/s</span></td><td style="font-size:12px;color:var(--text3)">T°C คืออุณหภูมิเซลเซียส</td></tr>
+        <tr><td>การหักเห</td><td><span class="eq-inline">sin θ₁/sin θ₂ = v₁/v₂</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">f ไม่เปลี่ยน</td></tr>
+        <tr><td>การแทรกสอดเสริม</td><td><span class="eq-inline">Δd = nλ</span></td><td><span class="unit">m</span></td><td style="font-size:12px;color:var(--text3)">n = 0, 1, 2, ...</td></tr>
+        <tr><td>การแทรกสอดหักล้าง</td><td><span class="eq-inline">Δd = (n+½)λ</span></td><td><span class="unit">m</span></td><td style="font-size:12px;color:var(--text3)">n = 0, 1, 2, ...</td></tr>
+        <tr><td>คลื่นนิ่ง (ปลายตรึง 2 ข้าง)</td><td><span class="eq-inline">fₙ = nv/(2L)</span></td><td><span class="unit">Hz</span></td><td style="font-size:12px;color:var(--text3)">n = 1, 2, 3, ...</td></tr>
+        <tr><td>คลื่นนิ่ง (ปลายตรึง 1 ข้าง)</td><td><span class="eq-inline">fₙ = nv/(4L)</span></td><td><span class="unit">Hz</span></td><td style="font-size:12px;color:var(--text3)">n = 1, 3, 5, ... (คี่เท่านั้น)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-label">สรุปการเปลี่ยนแปลงเมื่อคลื่นผ่านตัวกลางต่างกัน</div>
+    <div style="overflow:auto;margin-top:0.5rem">
+      <table class="sum-table" style="min-width:400px">
+        <thead><tr><th>ปริมาณ</th><th>การสะท้อน</th><th>การหักเห</th><th>การแทรกสอด</th><th>การเลี้ยวเบน</th></tr></thead>
+        <tbody>
+          <tr><td>ความถี่ f</td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td></tr>
+          <tr><td>ความเร็ว v</td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-red">เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td></tr>
+          <tr><td>ความยาวคลื่น λ</td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-red">เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td></tr>
+          <tr><td>แอมพลิจูด A</td><td><span class="badge badge-green">ไม่เปลี่ยน</span></td><td><span class="badge badge-amber">อาจเปลี่ยน</span></td><td><span class="badge badge-red">เปลี่ยน</span></td><td><span class="badge badge-red">เปลี่ยน</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: PROBLEMS -->
+<section id="problems" class="reveal">
+  <div class="sec-header">
+    <span class="sec-num">08</span>
+    <h2 class="sec-title">ตัวอย่างโจทย์พร้อมเฉลย</h2>
+  </div>
+
+  <!-- P1 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 1 · พื้นฐาน</span>
+      <span class="problem-q">คลื่นน้ำมีความถี่ 5 Hz และความยาวคลื่น 0.4 m จงหา (ก) ความเร็วคลื่น (ข) คาบ (ค) เลขคลื่น k</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">f = 5 Hz &nbsp;|&nbsp; λ = 0.4 m</div>
+      <div class="step"><div class="step-num">ก</div><div class="step-text">v = fλ = 5 × 0.4 = <strong style="color:var(--accent2)">2 m/s</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">T = 1/f = 1/5 = <strong style="color:var(--accent2)">0.2 s</strong></div></div>
+      <div class="step"><div class="step-num">ค</div><div class="step-text">k = 2π/λ = 2π/0.4 = 5π ≈ <strong style="color:var(--accent2)">15.7 rad/m</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">v = 2 m/s &nbsp;|&nbsp; T = 0.2 s &nbsp;|&nbsp; k = 5π ≈ 15.7 rad/m</div></div>
+    </div>
+  </div>
+
+  <!-- P2 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 2 · สมการคลื่น</span>
+      <span class="problem-q">คลื่นตามขวางเคลื่อนที่ในแนว +x มี A = 0.05 m, f = 10 Hz, v = 40 m/s จงเขียนสมการการกระจัดของคลื่น และหาค่า y ที่ x = 2 m, t = 0.1 s</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">A = 0.05 m &nbsp;|&nbsp; f = 10 Hz &nbsp;|&nbsp; v = 40 m/s</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">หาค่าคงที่: ω = 2πf = 2π(10) = 20π rad/s<br>k = ω/v = 20π/40 = π/2 rad/m</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">สมการ: y = 0.05 sin(20πt − πx/2) เมตร</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">แทน x = 2, t = 0.1:<br>y = 0.05 sin(20π×0.1 − π×2/2) = 0.05 sin(2π − π) = 0.05 sin(π) = 0.05 × 0 = <strong style="color:var(--accent2)">0 m</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">y = 0.05 sin(20πt − πx/2) m &nbsp;|&nbsp; y(2, 0.1) = 0 m</div></div>
+    </div>
+  </div>
+
+  <!-- P3 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 3 · การหักเห</span>
+      <span class="problem-q">คลื่นน้ำเคลื่อนที่ในน้ำลึกด้วย v₁ = 6 m/s ความยาวคลื่น λ₁ = 0.3 m เมื่อเข้าสู่น้ำตื้นที่ v₂ = 4 m/s จงหา λ₂ และถ้ามุมตกกระทบ θ₁ = 45° จงหามุมหักเห θ₂</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">v₁ = 6 m/s &nbsp;|&nbsp; λ₁ = 0.3 m &nbsp;|&nbsp; v₂ = 4 m/s &nbsp;|&nbsp; θ₁ = 45°</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">หา f จากน้ำลึก: f = v₁/λ₁ = 6/0.3 = 20 Hz (ความถี่ไม่เปลี่ยน)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">หา λ₂: λ₂ = v₂/f = 4/20 = <strong style="color:var(--accent2)">0.2 m</strong></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">หา θ₂: sin θ₂/sin 45° = v₂/v₁ = 4/6 = 2/3<br>sin θ₂ = (2/3) × sin 45° = (2/3) × (√2/2) = √2/3 ≈ 0.4714<br>θ₂ = arcsin(0.4714) ≈ <strong style="color:var(--accent2)">28.1°</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">λ₂ = 0.2 m &nbsp;|&nbsp; θ₂ ≈ 28.1°</div></div>
+      <div class="callout" style="margin-top:0.75rem">คลื่นผ่านจากตัวกลางเร็ว→ช้า: มุมหักเหน้อยกว่ามุมตกกระทบ (โค้งเข้าหาเส้นปกติ)</div>
+    </div>
+  </div>
+
+  <!-- P4 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 4 · การแทรกสอด</span>
+      <span class="problem-q">แหล่งกำเนิดคลื่น S₁ และ S₂ มีเฟสตรงกัน ให้คลื่นความยาวคลื่น λ = 4 cm จุด P อยู่ห่างจาก S₁ = 10 cm และ S₂ = 14 cm จุด P เป็นจุดเสริมหรือหักล้าง?</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">λ = 4 cm &nbsp;|&nbsp; d₁ = 10 cm &nbsp;|&nbsp; d₂ = 14 cm</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">หาผลต่างระยะทาง: Δd = |d₂ − d₁| = |14 − 10| = 4 cm</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">เปรียบเทียบกับ λ: Δd/λ = 4/4 = 1 = จำนวนเต็ม (n = 1)</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">เนื่องจาก Δd = 1λ = nλ (n เป็นจำนวนเต็ม) → <strong style="color:var(--green)">การแทรกสอดแบบเสริมกัน</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">จุด P เป็นจุดเสริมกัน (Constructive Interference) แอนติโหนดลำดับที่ 1</div></div>
+    </div>
+  </div>
+
+  <!-- P5 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 5 · คลื่นนิ่ง</span>
+      <span class="problem-q">เส้นเชือกยาว 1.2 m ปลายทั้งสองตรึง คลื่นเดินทางในเชือกด้วยความเร็ว 48 m/s จงหา (ก) ความถี่มูลฐาน f₁ (ข) ความถี่ฮาร์มอนิกที่ 4 (ค) จำนวนโหนดของฮาร์มอนิกที่ 3</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">L = 1.2 m &nbsp;|&nbsp; v = 48 m/s &nbsp;|&nbsp; ปลายทั้งสองตรึง</div>
+      <div class="step"><div class="step-num">ก</div><div class="step-text">f₁ = v/(2L) = 48/(2×1.2) = 48/2.4 = <strong style="color:var(--accent2)">20 Hz</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">f₄ = 4 × f₁ = 4 × 20 = <strong style="color:var(--accent2)">80 Hz</strong></div></div>
+      <div class="step"><div class="step-num">ค</div><div class="step-text">ฮาร์มอนิกที่ n มีโหนด = n + 1 จุด<br>ฮาร์มอนิกที่ 3 → โหนด = 3 + 1 = <strong style="color:var(--accent2)">4 จุด</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">f₁ = 20 Hz &nbsp;|&nbsp; f₄ = 80 Hz &nbsp;|&nbsp; โหนด ฮาร์มอนิก 3 = 4 จุด</div></div>
+    </div>
+  </div>
+
+  <!-- P6 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 6 · ยาก · ความเร็วเสียง + คลื่นนิ่ง</span>
+      <span class="problem-q">ท่อออร์แกนปลายปิดหนึ่งด้าน ยาว 0.85 m ที่อุณหภูมิ 30°C จงหา (ก) ความเร็วเสียงที่อุณหภูมินี้ (ข) ความถี่มูลฐาน (ค) ฮาร์มอนิกที่ต่ำสุดที่มากกว่า 500 Hz</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">L = 0.85 m &nbsp;|&nbsp; T = 30°C &nbsp;|&nbsp; ท่อปลายปิดหนึ่งด้าน (ตรึงข้างหนึ่ง)</div>
+      <div class="step"><div class="step-num">ก</div><div class="step-text">v = 331 + 0.6 × 30 = 331 + 18 = <strong style="color:var(--accent2)">349 m/s</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">ท่อปลายปิด 1 ด้าน: f₁ = v/(4L) = 349/(4×0.85) = 349/3.4 ≈ <strong style="color:var(--accent2)">102.6 Hz</strong></div></div>
+      <div class="step"><div class="step-num">ค</div><div class="step-text">มีเฉพาะฮาร์มอนิกคี่: fₙ = n × 102.6 Hz<br>n=1: 102.6 Hz &nbsp;|&nbsp; n=3: 307.8 Hz &nbsp;|&nbsp; n=5: 513 Hz<br>ฮาร์มอนิกแรกที่ &gt; 500 Hz คือ n = 5 → f₅ ≈ <strong style="color:var(--accent2)">513 Hz</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">v = 349 m/s &nbsp;|&nbsp; f₁ ≈ 102.6 Hz &nbsp;|&nbsp; f₅ ≈ 513 Hz (ฮาร์มอนิกที่ 5)</div></div>
+    </div>
+  </div>
+
+  <!-- P7 -->
+  <div class="problem">
+    <div class="problem-head" onclick="toggleProblem(this)">
+      <span class="problem-num">โจทย์ 7 · ยาก · ความเร็วในเส้นเชือก</span>
+      <span class="problem-q">เส้นเชือกยาว 3 m มีมวล 0.06 kg ถูกดึงด้วยแรง 150 N จงหา (ก) ความเร็วคลื่นในเชือก (ข) ถ้าต้องการให้เกิดคลื่นนิ่งฮาร์มอนิกที่ 2 ต้องใช้ความถี่เท่าใด</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">L = 3 m &nbsp;|&nbsp; m = 0.06 kg &nbsp;|&nbsp; F = 150 N</div>
+      <div class="step"><div class="step-num">ก</div><div class="step-text">μ = m/L = 0.06/3 = 0.02 kg/m<br>v = √(F/μ) = √(150/0.02) = √7500 ≈ <strong style="color:var(--accent2)">86.6 m/s</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">ปลายทั้งสองตรึง: f₂ = 2 × v/(2L) = v/L = 86.6/3 ≈ <strong style="color:var(--accent2)">28.9 Hz</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">v ≈ 86.6 m/s &nbsp;|&nbsp; f₂ ≈ 28.9 Hz</div></div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem">
+    <div style="margin-bottom:0.5rem;font-size:14px;color:var(--text2)">คลื่นและสมบัติของคลื่น · ฟิสิกส์ ม.5 เทอม 1</div>
+    <div style="color:var(--text3);font-family:var(--mono);font-size:12px">NONG JIN NA LUG</div>
+  </div>
+</footer>
+
+</div><!-- end .page -->
+
+<script>
+/* ===== REVEAL ===== */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+/* ===== TOGGLE PROBLEM ===== */
+function toggleProblem(h){
+  const b=h.nextElementSibling, ic=h.querySelector('.toggle-icon');
+  const o=b.classList.toggle('open');
+  ic.textContent=o?'－':'＋';
+}
+
+/* ===== TRANSVERSE WAVE ANIMATION ===== */
+const tc=document.getElementById('trans-canvas');const tctx=tc.getContext('2d');
+let tt=0;
+function resizeC(c){const dpr=window.devicePixelRatio||1;const w=c.parentElement.clientWidth-40;c.width=w*dpr;c.height=100*dpr;c.style.width=w+'px';c.style.height='100px';c.getContext('2d').scale(dpr,dpr);}
+function drawTrans(){
+  const W=parseInt(tc.style.width)||400,H=100;
+  tctx.clearRect(0,0,W,H);tctx.fillStyle='#1c2230';tctx.fillRect(0,0,W,H);
+  const mid=H/2;
+  tctx.strokeStyle='rgba(255,255,255,0.06)';tctx.lineWidth=0.5;tctx.setLineDash([4,4]);
+  tctx.beginPath();tctx.moveTo(0,mid);tctx.lineTo(W,mid);tctx.stroke();tctx.setLineDash([]);
+  // wave
+  tctx.strokeStyle='#3fb9e0';tctx.lineWidth=2.5;tctx.beginPath();
+  for(let x=0;x<W;x++){const y=mid-32*Math.sin(2*Math.PI*(x/80 - tt/30));x===0?tctx.moveTo(x,y):tctx.lineTo(x,y);}
+  tctx.stroke();
+  // particles
+  const np=8;
+  for(let i=0;i<np;i++){
+    const px=W/(np+1)*(i+1);
+    const py=mid-32*Math.sin(2*Math.PI*(px/80-tt/30));
+    tctx.fillStyle='rgba(63,185,224,0.8)';tctx.beginPath();tctx.arc(px,py,5,0,Math.PI*2);tctx.fill();
+    tctx.strokeStyle='rgba(255,255,255,0.15)';tctx.lineWidth=1;tctx.setLineDash([2,2]);
+    tctx.beginPath();tctx.moveTo(px,mid);tctx.lineTo(px,py);tctx.stroke();tctx.setLineDash([]);
+  }
+  // arrow
+  tctx.fillStyle='rgba(255,149,0,0.8)';tctx.font='11px Sarabun,sans-serif';
+  tctx.fillText('→ ทิศเคลื่อนที่',W-90,14);
+  tt++;requestAnimationFrame(drawTrans);
+}
+
+/* ===== LONGITUDINAL WAVE ANIMATION ===== */
+const lc=document.getElementById('long-canvas');const lctx=lc.getContext('2d');
+let lt=0;
+function drawLong(){
+  const W=parseInt(lc.style.width)||400,H=100;
+  lctx.clearRect(0,0,W,H);lctx.fillStyle='#1c2230';lctx.fillRect(0,0,W,H);
+  const n=24;const mid=H/2;
+  for(let i=0;i<n;i++){
+    const base=W/n*(i+0.5);
+    const disp=12*Math.sin(2*Math.PI*(i/n-lt/50));
+    const x=base+disp;
+    const compress=Math.abs(Math.cos(2*Math.PI*(i/n-lt/50)));
+    const alpha=0.3+compress*0.65;
+    lctx.fillStyle=`rgba(188,140,255,${alpha})`;
+    lctx.beginPath();lctx.arc(x,mid,5,0,Math.PI*2);lctx.fill();
+  }
+  // labels
+  lctx.font='10px JetBrains Mono,monospace';
+  lctx.fillStyle='rgba(63,185,80,0.7)';lctx.fillText('อัด',W*0.2,14);
+  lctx.fillStyle='rgba(248,81,73,0.7)';lctx.fillText('ขยาย',W*0.5,14);
+  lt++;requestAnimationFrame(drawLong);
+}
+
+/* ===== LABELED WAVE DIAGRAM ===== */
+const labC=document.getElementById('label-canvas');const labCtx=labC.getContext('2d');
+function resizeLab(){const dpr=window.devicePixelRatio||1;const w=labC.parentElement.clientWidth-48;labC.width=w*dpr;labC.height=180*dpr;labC.style.width=w+'px';labC.style.height='180px';labCtx.scale(dpr,dpr);}
+function drawLabel(){
+  const W=parseInt(labC.style.width)||700,H=180;
+  labCtx.clearRect(0,0,W,H);labCtx.fillStyle='#1c2230';labCtx.fillRect(0,0,W,H);
+  const mid=H/2,amp=55;
+  labCtx.strokeStyle='rgba(255,255,255,0.08)';labCtx.lineWidth=0.5;labCtx.setLineDash([4,4]);
+  labCtx.beginPath();labCtx.moveTo(20,mid);labCtx.lineTo(W-10,mid);labCtx.stroke();labCtx.setLineDash([]);
+  // wave
+  labCtx.strokeStyle='#3fb9e0';labCtx.lineWidth=2.5;labCtx.beginPath();
+  for(let x=20;x<W-10;x++){const y=mid-amp*Math.sin(2*Math.PI*(x-20)/((W-30)/2));x===20?labCtx.moveTo(x,y):labCtx.lineTo(x,y);}
+  labCtx.stroke();
+
+  const lam=W-30;const x0=20;
+  // amplitude annotation
+  const topX=x0+lam/4;
+  labCtx.strokeStyle='rgba(248,81,73,0.7)';labCtx.lineWidth=1;
+  labCtx.beginPath();labCtx.moveTo(topX,mid-amp);labCtx.lineTo(topX,mid);labCtx.stroke();
+  drawArrow(labCtx,topX,mid,topX,mid-amp,'rgba(248,81,73,0.8)');
+  labCtx.fillStyle='#f85149';labCtx.font='bold 13px Sarabun,sans-serif';
+  labCtx.fillText('A',topX+6,mid-amp/2);
+
+  // wavelength annotation
+  const y2=mid+amp+20;
+  labCtx.strokeStyle='rgba(232,168,56,0.7)';labCtx.lineWidth=1.2;
+  labCtx.beginPath();labCtx.moveTo(x0,y2);labCtx.lineTo(x0+lam/2-5,y2);labCtx.stroke();
+  drawArrow(labCtx,x0,y2,x0+lam/2,y2,'rgba(232,168,56,0.8)');
+  drawArrow(labCtx,x0+lam/2,y2,x0,y2,'rgba(232,168,56,0.8)');
+  labCtx.fillStyle='#e8a838';labCtx.font='bold 13px Sarabun,sans-serif';
+  labCtx.fillText('λ (ความยาวคลื่น)',x0+lam/4-30,y2-6);
+
+  // crest label
+  labCtx.fillStyle='rgba(63,185,224,0.8)';labCtx.font='12px Sarabun,sans-serif';
+  labCtx.fillText('ยอดคลื่น (Crest)',x0+lam/4-40,mid-amp-8);
+  // trough label
+  labCtx.fillText('ท้องคลื่น (Trough)',x0+3*lam/4-44,mid+amp+14);
+  // equilibrium
+  labCtx.fillStyle='rgba(255,255,255,0.3)';labCtx.font='12px Sarabun,sans-serif';
+  labCtx.fillText('ตำแหน่งสมดุล',x0+2,mid-16);
+}
+function drawArrow(ctx,x1,y1,x2,y2,color){
+  const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy);
+  const nx=dx/len,ny=dy/len,as=8;
+  ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-as*(nx-0.4*ny),y2-as*(ny+0.4*nx));
+  ctx.lineTo(x2-as*(nx+0.4*ny),y2-as*(ny-0.4*nx));
+  ctx.closePath();ctx.fill();
+}
+
+/* ===== MAIN WAVE GRAPH ===== */
+const wgC=document.getElementById('wave-graph');const wgCtx=wgC.getContext('2d');
+let wgA=50,wgF=4,wgV=60,wgT=0;
+function resizeWG(){const dpr=window.devicePixelRatio||1;const w=wgC.parentElement.clientWidth-48;wgC.width=w*dpr;wgC.height=180*dpr;wgC.style.width=w+'px';wgC.style.height='180px';wgCtx.scale(dpr,dpr);}
+function drawWG(){
+  const W=parseInt(wgC.style.width)||700,H=180;
+  wgCtx.clearRect(0,0,W,H);wgCtx.fillStyle='#1c2230';wgCtx.fillRect(0,0,W,H);
+  const mid=H/2;
+  wgCtx.strokeStyle='rgba(255,255,255,0.06)';wgCtx.lineWidth=0.5;wgCtx.setLineDash([4,4]);
+  [mid-wgA,mid,mid+wgA].forEach(y=>{wgCtx.beginPath();wgCtx.moveTo(0,y);wgCtx.lineTo(W,y);wgCtx.stroke();});
+  wgCtx.setLineDash([]);
+  const lam=wgV/wgF,k=2*Math.PI/lam;
+  // y vs x
+  wgCtx.strokeStyle='#3fb9e0';wgCtx.lineWidth=2.5;wgCtx.beginPath();
+  for(let x=0;x<W;x++){const xm=x/W*4*lam;const y=mid-wgA*Math.sin(2*Math.PI*wgF*wgT-k*xm);x===0?wgCtx.moveTo(x,y):wgCtx.lineTo(x,y);}
+  wgCtx.stroke();
+  // y vs t
+  wgCtx.strokeStyle='#bc8cff';wgCtx.lineWidth=2;wgCtx.beginPath();
+  for(let x=0;x<W;x++){const tm=wgT-(x/W)*2/wgF;const y=mid-wgA*Math.sin(2*Math.PI*wgF*tm);x===0?wgCtx.moveTo(x,y):wgCtx.lineTo(x,y);}
+  wgCtx.stroke();
+
+  document.getElementById('info-lam').textContent=(wgV/wgF).toFixed(1);
+  document.getElementById('info-T').textContent=(1/wgF).toFixed(3);
+  document.getElementById('info-w').textContent=(2*Math.PI*wgF).toFixed(1);
+  document.getElementById('info-k').textContent=(2*Math.PI/(wgV/wgF)).toFixed(2);
+  wgT+=0.02;requestAnimationFrame(drawWG);
+}
+['wA','wF','wV'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',function(){
+    const v=+this.value;
+    if(id==='wA')wgA=v;
+    if(id==='wF')wgF=v;
+    if(id==='wV')wgV=v;
+    const labels={'wA':v,'wF':v+' Hz','wV':v};
+    document.getElementById(id+'-out').textContent=labels[id];
+  });
+});
+
+/* ===== PROPERTY CANVASES ===== */
+function drawReflect(){
+  const c=document.getElementById('reflect-canvas');const ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;const w=c.parentElement.clientWidth-40;
+  c.width=w*dpr;c.height=90*dpr;c.style.width=w+'px';c.style.height='90px';ctx.scale(dpr,dpr);
+  const W=w,H=90;ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,0.25)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W-10,0);ctx.lineTo(W-10,H);ctx.stroke();
+  const mx=W-10,my=H/2;
+  // incident
+  ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;
+  const ia=Math.PI/4;
+  ctx.beginPath();ctx.moveTo(mx-60*Math.cos(ia),my-60*Math.sin(ia));ctx.lineTo(mx,my);ctx.stroke();
+  ctx.fillStyle='#58a6ff';ctx.font='11px JetBrains Mono,monospace';ctx.fillText('ตกกระทบ',mx-90,my-35);
+  // reflected
+  ctx.strokeStyle='#3fb9e0';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx-60*Math.cos(ia),my+60*Math.sin(ia));ctx.stroke();
+  ctx.fillStyle='#3fb9e0';ctx.fillText('สะท้อน',mx-85,my+50);
+  // normal
+  ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.setLineDash([3,3]);ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(mx,5);ctx.lineTo(mx,H-5);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.fillText('θ₁',mx-22,my+5);ctx.fillText('θ₁',mx-22,my-5);
+}
+function drawRefract(){
+  const c=document.getElementById('refract-canvas');const ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;const w=c.parentElement.clientWidth-40;
+  c.width=w*dpr;c.height=90*dpr;c.style.width=w+'px';c.style.height='90px';ctx.scale(dpr,dpr);
+  const W=w,H=90;ctx.fillStyle='rgba(88,166,255,0.06)';ctx.fillRect(0,H/2,W,H/2);ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H/2);
+  ctx.strokeStyle='rgba(88,166,255,0.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.font='10px Sarabun,sans-serif';ctx.fillText('ตัวกลาง 1 (v₁)',4,H/2-5);ctx.fillText('ตัวกลาง 2 (v₂<v₁)',4,H/2+14);
+  const cx=W/2;
+  ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-40,5);ctx.lineTo(cx,H/2);ctx.stroke();
+  ctx.strokeStyle='#3fb950';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,H/2);ctx.lineTo(cx+20,H-5);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.setLineDash([3,3]);ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx,5);ctx.lineTo(cx,H-5);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(88,166,255,0.7)';ctx.font='11px JetBrains Mono,monospace';ctx.fillText('θ₁',cx-28,H/2-10);
+  ctx.fillStyle='rgba(63,185,80,0.7)';ctx.fillText('θ₂',cx+4,H/2+18);
+}
+function drawInterfere(){
+  const c=document.getElementById('interfere-canvas');const ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;const w=c.parentElement.clientWidth-40;
+  c.width=w*dpr;c.height=90*dpr;c.style.width=w+'px';c.style.height='90px';ctx.scale(dpr,dpr);
+  const W=w,H=90,mid=H/2;
+  ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+  // wave 1
+  ctx.strokeStyle='rgba(88,166,255,0.6)';ctx.lineWidth=1.5;ctx.beginPath();
+  for(let x=0;x<W;x++){const y=mid-20*Math.sin(2*Math.PI*x/40);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+  // wave 2
+  ctx.strokeStyle='rgba(188,140,255,0.6)';ctx.lineWidth=1.5;ctx.beginPath();
+  for(let x=0;x<W;x++){const y=mid-20*Math.sin(2*Math.PI*x/40);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+  // superposition
+  ctx.strokeStyle='#3fb9e0';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let x=0;x<W;x++){const y=mid-40*Math.sin(2*Math.PI*x/40);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+  ctx.fillStyle='rgba(63,185,224,0.7)';ctx.font='10px Sarabun,sans-serif';ctx.fillText('ผลลัพธ์ (เสริม: A×2)',4,14);
+}
+function drawDiffract(){
+  const c=document.getElementById('diffract-canvas');const ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;const w=c.parentElement.clientWidth-40;
+  c.width=w*dpr;c.height=90*dpr;c.style.width=w+'px';c.style.height='90px';ctx.scale(dpr,dpr);
+  const W=w,H=90,gx=W*0.4,gy1=H*0.15,gy2=H*0.85,gap=H*0.25,mid=H/2;
+  ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+  // barrier
+  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fillRect(gx-3,0,6,mid-gap/2);ctx.fillRect(gx-3,mid+gap/2,6,H);
+  // incoming waves
+  ctx.strokeStyle='rgba(63,185,224,0.4)';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(gx-15-i*12,0);ctx.lineTo(gx-15-i*12,H);ctx.stroke();}
+  // diffracted waves
+  const cx=gx+3,cy=mid;
+  for(let r=15;r<W-gx;r+=15){
+    const alpha=Math.max(0,0.5-(r/(W-gx))*0.5);
+    ctx.strokeStyle=`rgba(63,185,224,${alpha})`;ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(cx,cy,r,Math.PI*0.3,Math.PI*1.7);ctx.stroke();
+  }
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='10px Sarabun,sans-serif';ctx.fillText('ช่อง',gx+6,mid);
+}
+
+/* ===== STANDING WAVE ===== */
+const stC=document.getElementById('standing-canvas');const stCtx=stC.getContext('2d');
+let stT=0,stN=2;
+function resizeST(){const dpr=window.devicePixelRatio||1;const w=stC.parentElement.clientWidth-48;stC.width=w*dpr;stC.height=140*dpr;stC.style.width=w+'px';stC.style.height='140px';stCtx.scale(dpr,dpr);}
+function drawStanding(){
+  const W=parseInt(stC.style.width)||700,H=140,mid=H/2,amp=45;
+  stCtx.clearRect(0,0,W,H);stCtx.fillStyle='#1c2230';stCtx.fillRect(0,0,W,H);
+  stCtx.strokeStyle='rgba(255,255,255,0.06)';stCtx.lineWidth=0.5;stCtx.setLineDash([4,4]);
+  stCtx.beginPath();stCtx.moveTo(20,mid);stCtx.lineTo(W-20,mid);stCtx.stroke();stCtx.setLineDash([]);
+  const L=W-40;
+  // wave +
+  stCtx.strokeStyle='rgba(88,166,255,0.3)';stCtx.lineWidth=1.5;stCtx.beginPath();
+  for(let x=0;x<=L;x++){const xm=x/L;const y=mid-amp*Math.sin(stN*Math.PI*xm)*Math.cos(stT);stCtx.lineTo(x+20,y);}stCtx.stroke();
+  // wave -
+  stCtx.strokeStyle='rgba(188,140,255,0.3)';stCtx.lineWidth=1.5;stCtx.beginPath();
+  for(let x=0;x<=L;x++){const xm=x/L;const y=mid-amp*Math.sin(stN*Math.PI*xm)*Math.cos(-stT);stCtx.lineTo(x+20,y);}stCtx.stroke();
+  // standing result
+  stCtx.strokeStyle='#3fb9e0';stCtx.lineWidth=3;stCtx.beginPath();
+  for(let x=0;x<=L;x++){const xm=x/L;const y=mid-2*amp*Math.sin(stN*Math.PI*xm)*Math.cos(stT)*0.5;stCtx.lineTo(x+20,y);}stCtx.stroke();
+  // nodes
+  for(let i=0;i<=stN;i++){
+    const nx=20+i*L/stN;
+    stCtx.fillStyle='#f85149';stCtx.beginPath();stCtx.arc(nx,mid,6,0,Math.PI*2);stCtx.fill();
+  }
+  // antinodes
+  for(let i=0;i<stN;i++){
+    const ax=20+(i+0.5)*L/stN;
+    stCtx.fillStyle='#3fb950';stCtx.beginPath();stCtx.arc(ax,mid,5,0,Math.PI*2);stCtx.fill();
+  }
+  document.getElementById('node-count').textContent=stN+1;
+  document.getElementById('anti-count').textContent=stN;
+  stT+=0.04;requestAnimationFrame(drawStanding);
+}
+document.getElementById('harmonic').addEventListener('input',function(){
+  stN=+this.value;document.getElementById('harmonic-out').textContent='n = '+this.value;
+});
+
+/* ===== INIT ALL ===== */
+function initAll(){
+  resizeC(tc);resizeC(lc);resizeLab();resizeWG();
+  resizeST();
+  drawReflect();drawRefract();drawInterfere();drawDiffract();
+  drawLabel();
+}
+window.addEventListener('resize',()=>{resizeC(tc);resizeC(lc);resizeLab();resizeWG();resizeST();drawReflect();drawRefract();drawInterfere();drawDiffract();drawLabel();});
+initAll();drawTrans();drawLong();drawWG();drawStanding();
+</script>
+</body>
+</html>
